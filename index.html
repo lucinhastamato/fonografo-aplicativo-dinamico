@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Tempos do Fonógrafo</title>
+    <!-- Tailwind CSS para um design moderno, limpo e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para ícones bonitos e amigáveis na interface -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Favicon com um emoji de cilindro/música para a aba do navegador -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
+
+    <style>
+        /* Estilos personalizados para transições suaves e fontes elegantes */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="bg-amber-50/60 text-stone-800 min-h-screen flex flex-col">
+
+    <!-- Cabeçalho Principal (Header) -->
+    <header class="bg-amber-900 text-amber-50 py-8 px-4 shadow-md border-b-4 border-amber-700 text-center relative overflow-hidden">
+        <!-- Detalhe decorativo que lembra ranhuras de um disco/cilindro -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="inline-block p-3 bg-amber-800 rounded-full mb-3 text-amber-200 border border-amber-600">
+                <i data-lucide="disc" class="w-8 h-8 animate-spin-slow"></i>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">Nos Tempos do Fonógrafo</h1>
+            <p class="text-amber-200 mt-2 text-sm md:text-base max-w-xl mx-auto font-medium">
+                Uma viagem interactiva às origens da gravação sonora para estudantes de música.
+            </p>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+        
+        <!-- Introdução Curta -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100 mb-8 text-center md:text-left flex flex-col md:flex-row items-center gap-6">
+            <div class="bg-amber-100 p-4 rounded-xl text-amber-800 shrink-0">
+                <i data-lucide="music-4" class="w-12 h-12"></i>
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold text-amber-950 mb-1">Bem-vindo à Máquina do Tempo do Som!</h2>
+                <p class="text-stone-600 leading-relaxed text-sm md:text-base">
+                    Antes do Spotify, dos CDs ou até dos discos de vinil, existiu uma invenção revolucionária que capturou a voz humana pela primeira vez. Escolhe um dos tópicos abaixo para explorares como esta maravilha da física e da engenharia transformou a nossa relação com a música!
+                </p>
+            </div>
+        </div>
+
+        <!-- Menu de Abas (Navegação Simples e Responsiva) -->
+        <!-- O estudante pode clicar em cada botão grande para alternar o conteúdo educativo -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+            <button onclick="switchTab('historia')" id="btn-historia" class="tab-btn flex flex-col items-center justify-center p-4 bg-white hover:bg-amber-100/50 rounded-xl shadow-sm border-2 border-amber-200 transition-all duration-200 group text-center">
+                <i data-lucide="landmark" class="w-6 h-6 text-amber-700 mb-2 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-semibold uppercase tracking-wider text-stone-700">História</span>
+                <span class="text-[10px] text-stone-400 mt-1 hidden sm:inline">Como foi criado?</span>
+            </button>
+            
+            <button onclick="switchTab('fisica')" id="btn-fisica" class="tab-btn flex flex-col items-center justify-center p-4 bg-white hover:bg-amber-100/50 rounded-xl shadow-sm border-2 border-transparent transition-all duration-200 group text-center">
+                <i data-lucide="waves" class="w-6 h-6 text-amber-700 mb-2 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-semibold uppercase tracking-wider text-stone-700">Mecânica</span>
+                <span class="text-[10px] text-stone-400 mt-1 hidden sm:inline">Como grava o som?</span>
+            </button>
+
+            <button onclick="switchTab('filosofia')" id="btn-filosofia" class="tab-btn flex flex-col items-center justify-center p-4 bg-white hover:bg-amber-100/50 rounded-xl shadow-sm border-2 border-transparent transition-all duration-200 group text-center">
+                <i data-lucide="scale" class="w-6 h-6 text-amber-700 mb-2 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-semibold uppercase tracking-wider text-stone-700">Universal vs. Particular</span>
+                <span class="text-[10px] text-stone-400 mt-1 hidden sm:inline">Conceitos chave</span>
+            </button>
+
+            <button onclick="switchTab('evolucao')" id="btn-evolucao" class="tab-btn flex flex-col items-center justify-center p-4 bg-white hover:bg-amber-100/50 rounded-xl shadow-sm border-2 border-transparent transition-all duration-200 group text-center">
+                <i data-lucide="cpu" class="w-6 h-6 text-amber-700 mb-2 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-semibold uppercase tracking-wider text-stone-700">Evolução</span>
+                <span class="text-[10px] text-stone-400 mt-1 hidden sm:inline">O impacto tecnológico</span>
+            </button>
+        </div>
+
+        <!-- CONTEÚDO DAS ABAS -->
+
+        <!-- Aba 1: História -->
+        <section id="content-historia" class="tab-content bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-amber-100">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-amber-100 text-amber-800 rounded-lg">
+                    <i data-lucide="landmark" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-amber-950">Origem e Contexto Histórico</h3>
+            </div>
+            
+            <div class="prose max-w-none text-stone-700 space-y-4 leading-relaxed">
+                <p>
+                    O fonógrafo foi inventado por <strong>Thomas Alva Edison</strong> em <strong>1877</strong>, nos Estados Unidos. A sua criação não foi propriamente planeada para ser um aparelho musical, mas sim um subproduto das pesquisas de Edison para melhorar a eficiência do telégrafo e do telefone recém-inventado.
+                </p>
+                <p>
+                    Edison percebeu que as vibrações do som podiam fazer mover uma agulha sobre uma superfície macia. Ao testar o seu protótipo com a canção infantil <em>"Mary Had a Little Lamb"</em> (Maria Tinha um Cordeirinho), ele conseguiu reproduzir a sua própria voz. Foi um choque tecnológico absoluto!
+                </p>
+                
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg my-6">
+                    <h4 class="font-bold text-amber-950 text-sm md:text-base mb-1">O Contexto da Segunda Revolução Industrial</h4>
+                    <p class="text-sm text-stone-600">
+                        O final do século XIX foi marcado pela urbanização acelerada, pela expansão da electricidade e pelo fascínio com máquinas mecânicas. Gravar e reproduzir o som era considerado por muitos como bruxaria ou impossibilidade física. O fonógrafo quebrou a barreira do tempo: pela primeira vez na história da humanidade, a efemeridade da música e da fala pôde ser capturada e eternizada.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aba 2: Mecânica e Física -->
+        <section id="content-fisica" class="tab-content hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-amber-100">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-amber-100 text-amber-800 rounded-lg">
+                    <i data-lucide="waves" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-amber-950">A Física por Trás: Do Som ao Meio Físico</h3>
+            </div>
+
+            <div class="prose max-w-none text-stone-700 space-y-4 leading-relaxed">
+                <p>
+                    Como foi possível fixar um som numa superfície sólida e depois fazê-lo "falar" novamente usando apenas mecânica pura? O processo assenta em três pilares físicos fundamentais:
+                </p>
+
+                <!-- Passos Explicativos Ilustrados -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
+                    <div class="p-4 bg-stone-50 rounded-xl border border-stone-100">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-700 text-amber-50 font-bold mb-3">1</span>
+                        <h4 class="font-bold text-stone-900 mb-2">A Vibração no Ar</h4>
+                        <p class="text-sm text-stone-600">
+                            Quando falamos ou tocamos um instrumento, criamos ondas de pressão acústica no ar. Estas ondas são captadas por uma grande buzina cónica de metal.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-stone-50 rounded-xl border border-stone-100">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-700 text-amber-50 font-bold mb-3">2</span>
+                        <h4 class="font-bold text-stone-900 mb-2">O Diafragma e a Agulha</h4>
+                        <p class="text-sm text-stone-600">
+                            No fundo da buzina existe uma fina membrana flexível (diafragma) com uma agulha acoplada. O som faz vibrar a membrana, que por sua vez move a agulha com precisão cirúrgica.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-stone-50 rounded-xl border border-stone-100">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-700 text-amber-50 font-bold mb-3">3</span>
+                        <h4 class="font-bold text-stone-900 mb-2">O Sulco no Cilindro</h4>
+                        <p class="text-sm text-stone-600">
+                            À medida que rodamos o cilindro (revestido de folha de estanho ou cera), a agulha vibrante esculpe fisicamente ranhuras onduladas na sua superfície.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-900 text-amber-50 p-6 rounded-xl shadow-inner">
+                    <h4 class="font-bold mb-2 flex items-center gap-2 text-amber-200">
+                        <i data-lucide="play" class="w-5 h-5"></i> E como acontecia a reprodução?
+                    </h4>
+                    <p class="text-sm leading-relaxed text-amber-100/90">
+                        O processo era simplesmente invertido! Ao passar a agulha novamente sobre os sulcos gravados no cilindro em rotação, as ondulações mecânicas da cera forçavam a agulha a vibrar. Esta vibração era transferida de volta para o diafragma de metal, que amplificava a pressão acústica através da grande buzina cónica, recriando o som original no ar!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aba 3: Universal vs. Particular -->
+        <section id="content-filosofia" class="tab-content hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-amber-100">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-amber-100 text-amber-800 rounded-lg">
+                    <i data-lucide="scale" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-amber-950">O Universal e o Particular</h3>
+            </div>
+
+            <p class="text-stone-600 mb-6 leading-relaxed">
+                Para compreendermos o fonógrafo tanto no campo da filosofia da tecnologia como na sua aplicação prática, podemos analisar o que nele é <strong>universal</strong> (princípios gerais que servem para qualquer sistema de gravação) e o que é <strong>particular</strong> (específico daquele aparelho físico).
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Caixa Universal -->
+                <div class="p-6 bg-emerald-50/50 border border-emerald-200 rounded-2xl">
+                    <h4 class="text-xl font-bold text-emerald-950 flex items-center gap-2 mb-3">
+                        <i data-lucide="globe" class="text-emerald-700"></i> O Universal no Fonógrafo
+                    </h4>
+                    <ul class="space-y-3 text-stone-700 text-sm md:text-base">
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-700 font-bold mt-1">•</span>
+                            <span><strong>Gravação Analógica:</strong> O conceito de que a forma física de uma onda de som pode ser mapeada em correspondência directa (analógica) com um relevo mecânico. Este princípio é universal e baseia-se nas leis universais da acústica.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-700 font-bold mt-1">•</span>
+                            <span><strong>Eternização Temporal:</strong> A transformação do som dinâmico e efémero numa coordenada estática no espaço (um ponto gravado no cilindro). É a base universal de todo e qualquer sistema de registo histórico.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Caixa Particular -->
+                <div class="p-6 bg-blue-50/50 border border-blue-200 rounded-2xl">
+                    <h4 class="text-xl font-bold text-blue-950 flex items-center gap-2 mb-3">
+                        <i data-lucide="box" class="text-blue-700"></i> O Particular no Fonógrafo
+                    </h4>
+                    <ul class="space-y-3 text-stone-700 text-sm md:text-base">
+                        <li class="flex items-start gap-2">
+                            <span class="text-blue-700 font-bold mt-1">•</span>
+                            <span><strong>Suporte de Cilindros:</strong> A escolha do cilindro de cera ou folha de estanho em vez de discos planos. Esta foi uma característica muito particular da mecânica de Edison que acabou por perder a guerra comercial contra os discos do Gramofone.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-blue-700 font-bold mt-1">•</span>
+                            <span><strong>Modulação Vertical:</strong> O método particular em que a agulha subia e descia no cilindro (gravação em profundidade), em oposição ao movimento lateral esquerdo-direito utilizado posteriormente.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aba 4: Evolução Tecnológica -->
+        <section id="content-evolucao" class="tab-content hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-amber-100">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-amber-100 text-amber-800 rounded-lg">
+                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-amber-950">Contribuição e Evolução Tecnológica</h3>
+            </div>
+
+            <div class="prose max-w-none text-stone-700 space-y-4 leading-relaxed">
+                <p>
+                    À época da sua invenção, o fonógrafo não foi apenas um "brinquedo tecnológico"; ele representou o maior marco de evolução acústica da história da humanidade.
+                </p>
+                
+                <h4 class="text-lg font-bold text-stone-900 mt-6">Os Grandes Impactos na Época:</h4>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="bg-amber-100 text-amber-800 p-2 rounded-lg h-fit">
+                            <i data-lucide="radio" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-950">O Nascimento da Indústria Fonográfica</h5>
+                            <p class="text-sm text-stone-600">A música deixou de exigir a presença física de um músico para acontecer. Criou-se a possibilidade de vender música como um produto de consumo em massa.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="bg-amber-100 text-amber-800 p-2 rounded-lg h-fit">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-950">Democratização do Acesso à Música</h5>
+                            <p class="text-sm text-stone-600">Pessoas que nunca tinham ido a uma sala de concertos ou ópera podiam agora ouvir os maiores artistas mundiais na privacidade das suas próprias casas.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="bg-amber-100 text-amber-800 p-2 rounded-lg h-fit">
+                            <i data-lucide="archive" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-950">Preservação de Culturas Orais</h5>
+                            <p class="text-sm text-stone-600">Etnomusicólogos usaram fonógrafos portáteis para gravar cantos de povos indígenas, tradições folclóricas e dialetos linguísticos que teriam desaparecido sem este registo mecânico precoce.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-stone-100 p-5 rounded-xl border border-stone-200 mt-8">
+                    <h5 class="font-bold text-stone-900 mb-2">A Linha de Evolução Tecnológica</h5>
+                    <p class="text-sm text-stone-600">
+                        O fonógrafo foi a semente de onde brotou toda a tecnologia sonora moderna: 
+                        <span class="font-semibold">Fonógrafo (Cilindros)</span> ➜ <span class="font-semibold">Gramofone (Discos)</span> ➜ <span class="font-semibold">Gira-discos (Vinil)</span> ➜ <span class="font-semibold">Fita Magnética (K7)</span> ➜ <span class="font-semibold">CD (Digital Óptico)</span> ➜ <span class="font-semibold">Ficheiros MP3 e Serviços de Streaming (Nuvem)</span>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção de Simulação Interactiva Simples -->
+        <!-- Um pequeno laboratório visual para o aluno mexer e entender os conceitos -->
+        <section class="bg-amber-900 text-amber-50 p-6 md:p-8 rounded-2xl shadow-md mt-8 border-t-4 border-amber-600">
+            <h3 class="text-2xl font-bold mb-2 flex items-center gap-2">
+                <i data-lucide="music" class="text-amber-300"></i> Laboratório do Fonógrafo Virtual
+            </h3>
+            <p class="text-amber-200 text-sm mb-6">
+                Testa o princípio mecânico. Aumenta a força com que gritas para a buzina e descobre se a agulha grava sulcos mais fundos!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <!-- Controladores do Simulador -->
+                <div class="space-y-4 bg-amber-950/40 p-4 rounded-xl border border-amber-800">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-amber-200 font-bold mb-1">
+                            Volume da Voz (Intensidade Sonora): <span id="val-volume" class="text-amber-400">Moderado</span>
+                        </label>
+                        <input type="range" id="input-volume" min="1" max="3" value="2" oninput="updateSimulador()" class="w-full accent-amber-500 cursor-pointer">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-amber-200 font-bold mb-1">
+                            Velocidade de Rotação da Manivela: <span id="val-velocidade" class="text-amber-400">Normal</span>
+                        </label>
+                        <input type="range" id="input-velocidade" min="1" max="3" value="2" oninput="updateSimulador()" class="w-full accent-amber-500 cursor-pointer">
+                    </div>
+
+                    <button onclick="playSimulation()" class="w-full mt-2 py-3 bg-amber-500 hover:bg-amber-400 active:translate-y-0.5 text-amber-950 font-bold rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-5 h-5"></i> Testar Gravação e Ouvir!
+                    </button>
+                </div>
+
+                <!-- Visualizador da Agulha e do Cilindro -->
+                <div class="flex flex-col items-center justify-center p-4 bg-amber-950/60 rounded-xl border border-amber-800 text-center min-h-[180px]">
+                    <div class="relative w-full max-w-[240px] h-20 bg-stone-700 rounded-lg flex items-center justify-center overflow-hidden border-2 border-stone-600 shadow-inner">
+                        <!-- Linhas que simulam as ranhuras de cera -->
+                        <div id="cilindro-linha-1" class="absolute h-[2px] bg-amber-400/50 w-full top-4 left-0 transition-all duration-300"></div>
+                        <div id="cilindro-linha-2" class="absolute h-[2px] bg-amber-400/50 w-full top-10 left-0 transition-all duration-300"></div>
+                        <div id="cilindro-linha-3" class="absolute h-[2px] bg-amber-400/50 w-full top-16 left-0 transition-all duration-300"></div>
+                        
+                        <span class="text-stone-400 text-xs font-mono uppercase tracking-widest z-10">CILINDRO DE CERA</span>
+                    </div>
+                    
+                    <!-- Representação Visual da Agulha -->
+                    <div class="mt-4 flex flex-col items-center">
+                        <div class="w-1 bg-amber-400 h-6"></div>
+                        <div id="agulha" class="w-4 h-4 bg-amber-500 rounded-full border-2 border-amber-200 transition-all duration-150"></div>
+                        <span class="text-[10px] text-amber-300 uppercase mt-1 font-semibold">Agulha Gravadora</span>
+                    </div>
+
+                    <p id="feedback-texto" class="text-xs text-amber-100/80 mt-4 italic">
+                        Altera os controlos para veres a agulha mover-se e os sulcos do cilindro alterarem o seu relevo!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé (Footer) -->
+    <footer class="bg-stone-900 text-stone-400 py-6 px-4 mt-12 text-center text-sm border-t border-stone-800">
+        <div class="max-w-4xl mx-auto">
+            <p class="font-medium text-stone-300">Aplicações Educativas para o Ensino da Música</p>
+            <p class="text-xs text-stone-500 mt-1">Concebido para alunos e professores de música de forma simples e intuitiva.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT COM O COMPORTAMENTO INTERACTIVO (JavaScript) -->
+    <script>
+        // Inicializa os ícones do Lucide após carregar o DOM
+        document.addEventListener("DOMContentLoaded", function() {
+            lucide.createIcons();
+            updateSimulador(); // Configura o simulador logo no início
+        });
+
+        // FUNÇÃO DE ALTERNAR AS ABAS DE ESTUDO
+        function switchTab(tabName) {
+            // Esconde todas as secções de conteúdo
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Remove a borda e o estilo ativo de todos os botões de abas
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => {
+                button.classList.remove('border-amber-700', 'bg-amber-100/80', 'scale-[1.02]');
+                button.classList.add('border-transparent', 'bg-white');
+            });
+
+            // Mostra o conteúdo da aba seleccionada
+            const selectedContent = document.getElementById(`content-${tabName}`);
+            if (selectedContent) {
+                selectedContent.classList.remove('hidden');
+            }
+
+            // Adiciona destaque ao botão que foi seleccionado
+            const selectedButton = document.getElementById(`btn-${tabName}`);
+            if (selectedButton) {
+                selectedButton.classList.remove('border-transparent', 'bg-white');
+                selectedButton.classList.add('border-amber-700', 'bg-amber-100/80', 'scale-[1.02]');
+            }
+        }
+
+        // CONTROLOS DO SIMULADOR VIRTUAL
+        function updateSimulador() {
+            const volumeInput = document.getElementById('input-volume').value;
+            const velocidadeInput = document.getElementById('input-velocidade').value;
+
+            // Textos amigáveis para mostrar as definições do utilizador
+            const textosVolume = { '1': 'Baixo/Sussurro', '2': 'Moderado', '3': 'Grito/Forte' };
+            const textosVelocidade = { '1': 'Lento', '2': 'Normal', '3': 'Rápido (Agudo)' };
+
+            document.getElementById('val-volume').innerText = textosVolume[volumeInput];
+            document.getElementById('val-velocidade').innerText = textosVelocidade[velocidadeInput];
+
+            // Altera visualmente as linhas do cilindro dependendo das variáveis
+            const linha1 = document.getElementById('cilindro-linha-1');
+            const linha2 = document.getElementById('cilindro-linha-2');
+            const linha3 = document.getElementById('cilindro-linha-3');
+            const agulha = document.getElementById('agulha');
+
+            if (volumeInput === '1') {
+                // Sulcos quase invisíveis (voz muito baixa)
+                linha1.className = "absolute h-[1px] bg-amber-400/30 w-full top-4 left-0 transition-all duration-300";
+                linha2.className = "absolute h-[1px] bg-amber-400/30 w-full top-10 left-0 transition-all duration-300";
+                linha3.className = "absolute h-[1px] bg-amber-400/30 w-full top-16 left-0 transition-all duration-300";
+                agulha.style.transform = "scale(0.85)";
+            } else if (volumeInput === '2') {
+                // Sulcos de tamanho normal
+                linha1.className = "absolute h-[2px] bg-amber-400/60 w-full top-4 left-0 transition-all duration-300";
+                linha2.className = "absolute h-[2px] bg-amber-400/60 w-full top-10 left-0 transition-all duration-300";
+                linha3.className = "absolute h-[2px] bg-amber-400/60 w-full top-16 left-0 transition-all duration-300";
+                agulha.style.transform = "scale(1)";
+            } else if (volumeInput === '3') {
+                // Sulcos profundos e distorcidos (muito volume)
+                linha1.className = "absolute h-[4px] bg-amber-400 w-full top-4 left-0 border-b border-t border-amber-600 transition-all duration-300";
+                linha2.className = "absolute h-[4px] bg-amber-400 w-full top-10 border-b border-t border-amber-600 transition-all duration-300";
+                linha3.className = "absolute h-[4px] bg-amber-400 w-full top-16 border-b border-t border-amber-600 transition-all duration-300";
+                agulha.style.transform = "scale(1.25)";
+            }
+        }
+
+        // EXECUÇÃO DO AUDIO DE FEEDBACK (Sem quebrar regras de browser/iframe)
+        function playSimulation() {
+            const volumeInput = document.getElementById('input-volume').value;
+            const velocidadeInput = document.getElementById('input-velocidade').value;
+            const feedbackTexto = document.getElementById('feedback-texto');
+
+            // Geramos uma frase que explica o resultado da gravação mecânica com base na física acústica!
+            let resultado = "";
+
+            if (volumeInput === '1') {
+                resultado += "A agulha quase não vibrou. A gravação no cilindro ficou demasiado superficial. Quase não se ouve som na reprodução mecânica.";
+            } else if (volumeInput === '2') {
+                resultado += "Excelente ranhura mecânica! A agulha gravou sulcos saudáveis e o som é reproduzido com clareza (e com o característico chiado de fundo do estanho).";
+            } else {
+                resultado += "Voz forte! Os sulcos ficaram demasiado fundos no cilindro de cera, fazendo com que a agulha salte e o som soe distorcido na buzina de metal.";
+            }
+
+            if (velocidadeInput === '1') {
+                resultado += " Devido à rotação demasiado lenta na reprodução, a música ou fala soa de forma arrastada e extremamente grave (parecendo um gigante!).";
+            } else if (velocidadeInput === '3') {
+                resultado += " Com a rotação acelerada na reprodução mecânica, o som subiu imenso de afinação, soando com uma voz aguda e rápida de esquilo.";
+            } else {
+                resultado += " A rotação regular garante que a afinação e andamento originais da gravação de Edison se mantenham idênticos.";
+            }
+
+            // Exibe o texto em detalhe no ecrã para o estudante aprender a relação física direta
+            feedbackTexto.innerHTML = `<strong>Resultado da Experiência:</strong> <span class="text-amber-200">${resultado}</span>`;
+            
+            // Pequeno piscar de sucesso da agulha para interação visual
+            const agulha = document.getElementById('agulha');
+            agulha.classList.add('bg-emerald-400', 'animate-ping');
+            setTimeout(() => {
+                agulha.classList.remove('bg-emerald-400', 'animate-ping');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
